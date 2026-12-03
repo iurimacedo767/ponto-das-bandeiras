@@ -157,3 +157,114 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 @media (max-width:480px){.it{padding:18px}.it b{font-size:1.25rem}.wk b{font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.room img{clip-path:none!important}}
+
+
+.delivery-modal[hidden] {
+  display: none !important;
+}
+
+.delivery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.delivery-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 5, 12, .78);
+  backdrop-filter: blur(5px);
+}
+
+.delivery-modal__box {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  padding: 32px;
+  border-radius: 22px;
+  background: #fff;
+  color: #34091A;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .3);
+  animation: deliveryEnter .25s ease;
+}
+
+.delivery-modal__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #F4B63F;
+  color: #34091A;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.delivery-modal__box h2 {
+  margin: 0 0 12px;
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 2rem;
+}
+
+.delivery-modal__box p {
+  margin: 0;
+  color: #76595F;
+  line-height: 1.7;
+}
+
+.delivery-modal__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.delivery-modal__actions button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #8E2440;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delivery-modal__actions button:last-child {
+  background: #F3E9E8;
+  color: #34091A;
+}
+
+.delivery-modal__actions button:focus-visible {
+  outline: 3px solid #F4B63F;
+  outline-offset: 3px;
+}
+
+@keyframes deliveryEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .delivery-modal__box {
+    padding: 26px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-modal__box {
+    animation: none;
+  }
+}
